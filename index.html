@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO PRINCIPAL (COMO O ROBÔ DO GOOGLE LÊ SEU SITE) -->
+  <title>Acolhimento Fiel — Oração Fiel perto de você, 100% gratuito</title>
+  <meta name="description" content="Acolhimento Fiel: encontre um intercessor, pastor ou obreiro verificado na sua cidade para receber oração fiel pelo WhatsApp. Rede cristã 100% gratuita, segura e acolhedora no RS e Brasil." />
+  <meta name="author" content="Pombol Aplicativos Inteligentes" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://acolhimento-fiel.vercel.app/" />
+
+  <!-- COMPARTILHAMENTO (WHATSAPP, INSTAGRAM, FACEBOOK) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Acolhimento Fiel" />
+  <meta property="og:title" content="Acolhimento Fiel — Oração perto de você, 100% gratuito" />
+  <meta property="og:description" content="Escolha sua cidade e fale diretamente pelo WhatsApp com um voluntário cristão verificado para receber uma oração gratuita." />
+  <meta property="og:url" content="https://acolhimento-fiel.vercel.app/" />
+  <meta property="og:image" content="https://acolhimento-fiel.vercel.app/img/acolhimentofiel.jpeg" />
+
+  <!-- DADOS ESTRUTURADOS (JSON-LD PARA O GOOGLE) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Acolhimento Fiel",
+      "alternateName": ["Oração Fiel", "Rede Acolhimento Fiel"],
+      "url": "https://acolhimento-fiel.vercel.app/",
+      "description": "Plataforma cristã gratuita para encontrar voluntários e intercessores verificados para oração pelo WhatsApp perto de você.",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Pombol Aplicativos Inteligentes",
+        "url": "https://www.pombol.com.br"
+      }
+    }
+  </script>
+
+  <!-- ÍCONE E FONTES -->
+  <link rel="icon" href="img/acolhimentofiel.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AVISO OBRIGATÓRIO DE SEGURANÇA E LGPD -->
+  <div class="safety-modal-backdrop" id="safetyModal" role="dialog" aria-modal="true" aria-labelledby="safetyModalTitle">
+    <div class="safety-modal">
+      <div class="safety-modal-header">
+        <span class="safety-badge">AVISO IMPORTANTE • LEITURA OBRIGATÓRIA</span>
+        <h2 id="safetyModalTitle">Sua segurança e privacidade vêm em primeiro lugar</h2>
+        <p>Antes de acessar os contatos dos intercessores, leia e aceite as orientações abaixo:</p>
+      </div>
+
+      <div class="safety-modal-body">
+        <div class="safety-item safety-danger">
+          <h3>🚫 100% Gratuito — Nunca envie dinheiro</h3>
+          <p>
+            A oração e o acolhimento são totalmente gratuitos. É <strong>estritamente proibido</strong> pedir dinheiro, ofertas, dízimos, doações, PIX, cartões ou qualquer valor em troca de oração. Se alguém pedir, <strong>encerre o contato imediatamente</strong> e avise a coordenação.
+          </p>
+        </div>
+
+        <div class="safety-item">
+          <h3>🔒 Proteção de Dados (LGPD) e Contato Anônimo</h3>
+          <p>
+            Este site <strong>não coleta, não armazena e não vende</strong> seus dados pessoais. O contato acontece diretamente pelo WhatsApp ou ligação. Você <strong>não é obrigado(a)</strong> a informar seu nome completo, CPF, RG, endereço, senhas ou dados bancários aos obreiros e voluntários.
+          </p>
+        </div>
+
+        <div class="safety-item">
+          <h3>📵 Dica para manter seu anonimato</h3>
+          <p>
+            Se preferir não expor sua identidade, você pode se apresentar apenas pelo primeiro nome ou apelido, e se for fazer <strong>ligação telefônica comum</strong>, pode ocultar seu número discando <strong>#31#</strong> antes do telefone (quando disponível na sua operadora).
+          </p>
+        </div>
+
+        <div class="safety-item">
+          <h3>🛡️ Cuidados durante o atendimento</h3>
+          <p>
+            Não envie fotos íntimas, documentos, comprovantes ou códigos de verificação (como SMS do WhatsApp). Nunca marque encontros presenciais em locais isolados ou desconhecidos.
+          </p>
+        </div>
+
+        <div class="safety-item safety-cvv">
+          <h3>💛 Em caso de crise grave</h3>
+          <p>
+            A oração acolhe, mas em emergências ou risco à vida procure ajuda imediata e gratuita: ligue <strong>188 (CVV — 24h por dia)</strong> ou acesse <strong>cvv.org.br</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="safety-modal-footer">
+        <label class="safety-check">
+          <input type="checkbox" id="checkAceite" />
+          <span>Li, compreendi os cuidados de segurança e privacidade (LGPD) e concordo em continuar.</span>
+        </label>
+
+        <button type="button" class="btn btn-primary btn-full btn-lg" id="btnAceitarAviso" disabled>
+          Aceitar e entrar no Acolhimento Fiel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#inicio" class="brand" id="btnHomeLogo">
+        <img src="img/acolhimentofiel.jpeg" alt="Logotipo Acolhimento Fiel" class="brand-logo" />
+        <div class="brand-text">
+          <strong>ACOLHIMENTO FIEL</strong>
+          <span>Oração e Cuidado</span>
+        </div>
+      </a>
+
+      <a href="#quero-ajudar" class="btn btn-primary btn-sm" id="btnHeaderVoluntario">
+        Falar com a coordenação
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO (TELA PRINCIPAL) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            REDE CRISTÃ DE ORAÇÃO VERIFICADA
+          </div>
+
+          <h1>Encontre alguém para <span>orar por você</span> na sua cidade</h1>
+
+          <p class="hero-subtitle">
+            Você não precisa enfrentar esse momento sozinho. Escolha sua cidade e fale diretamente pelo WhatsApp com um pastor, obreiro ou intercessor de confiança — sem cadastro e sem custo.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cidades" class="btn btn-primary btn-lg">
+              Quero receber oração
+            </a>
+            <a href="#cidades" class="btn btn-outline-light btn-lg">
+              Ver cidades &darr;
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <strong id="metricCidades">0</strong>
+              <span>Cidades atendidas</span>
+            </div>
+            <div class="metric-card">
+              <strong id="metricVoluntarios">0</strong>
+              <span>Voluntários ativos</span>
+            </div>
+            <div class="metric-card metric-highlight">
+              <strong>100%</strong>
+              <span>Gratuito</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD DE PRÉVIA -->
+        <aside class="hero-preview" aria-label="Exemplo de atendimento">
+          <div class="preview-header">
+            <div class="preview-icon" aria-hidden="true">💬</div>
+            <div>
+              <strong>Intercessores perto de você</strong>
+              <span>Atendimento acolhedor via WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="preview-list" id="previewList">
+            <!-- Preenchido automaticamente pelo app.js -->
+          </div>
+
+          <a href="#cidades" class="btn btn-primary btn-full">
+            Escolher minha cidade
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE CIDADES -->
+    <section class="section" id="cidades">
+      <div class="container">
+        <div class="section-header" id="viewCidadesHeader">
+          <div>
+            <h2>Encontre oração na sua cidade</h2>
+            <p id="resumoCidades">Carregando cidades disponíveis...</p>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="buscaCidade"
+              placeholder="Buscar cidade..."
+              aria-label="Buscar cidade"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- FILTRO POR ESTADO (UF) -->
+        <div class="uf-filters" id="ufFilters" role="group" aria-label="Filtrar por estado">
+          <!-- Preenchido automaticamente pelo app.js -->
+        </div>
+
+        <!-- GRADE DE CIDADES -->
+        <div class="cities-grid" id="citiesGrid">
+          <!-- Preenchido automaticamente pelo app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE VOLUNTÁRIOS DA CIDADE SELECIONADA -->
+    <section class="section section-volunteers hidden" id="viewVoluntarios">
+      <div class="container">
+        <button type="button" class="btn-back" id="btnVoltarCidades">
+          &larr; Voltar para todas as cidades
+        </button>
+
+        <div class="city-banner">
+          <div class="city-banner-badges">
+            <span class="badge-soft-dark" id="cidadeUfBadge">RS</span>
+            <span class="badge-soft-dark" id="cidadeQtdBadge">0 voluntários ativos</span>
+          </div>
+          <h2 id="cidadeTitulo">Oração em Cidade - RS</h2>
+          <p>
+            Escolha um dos voluntários credenciados abaixo e clique em <strong>Chamar no WhatsApp</strong>. O atendimento é totalmente gratuito e sigiloso.
+          </p>
+        </div>
+
+        <div class="volunteers-grid" id="volunteersGrid">
+          <!-- Preenchido automaticamente pelo app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: QUERO AJUDAR / TRANSPARÊNCIA -->
+    <section class="section section-info" id="quero-ajudar">
+      <div class="container info-grid">
+        <div class="info-card">
+          <span class="tag-verified">Segurança e Confiança</span>
+          <h3>Como os voluntários são escolhidos?</h3>
+          <p>
+            Para proteger quem busca ajuda em momentos difíceis, o cadastro não é aberto ao público. Todos os intercessores listados são pessoas conhecidas e indicadas pela liderança de igrejas parceiras.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <span class="tag-verified">Compromisso</span>
+          <h3>Regras da nossa corrente de oração</h3>
+          <p>
+            É <strong>estritamente proibido</strong> pedir dinheiro, ofertas, doações ou PIX durante os atendimentos. Se você for pastor ou líder e quiser participar, fale diretamente com a coordenação.
+          </p>
+          <a href="#" class="btn btn-primary btn-sm" id="btnContatoCoordenacao" target="_blank" rel="noopener noreferrer">
+            Falar com a coordenação no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ COM AVISO DO CVV, CONTADOR DE VISITAS E CRÉDITO DO DESENVOLVEDOR -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="cvv-alert" role="alert">
+        <strong>Está passando por uma crise grave agora?</strong>
+        <span>
+          A oração acolhe, mas em situações de emergência ou risco à vida procure ajuda imediata e gratuita: ligue <strong>188 (CVV — 24h por dia)</strong> ou acesse <strong>cvv.org.br</strong>.
+        </span>
+      </div>
+
+      <div class="visits-counter" aria-live="polite">
+        <span class="visits-label">Pessoas que já passaram por aqui</span>
+        <strong class="visits-number" id="contadorVisitas">—</strong>
+        <span class="visits-sub">visitas registradas</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="anoAtual"></span> <strong>Acolhimento Fiel</strong>. Iniciativa cristã 100% gratuita.</p>
+        <p class="footer-note">Nunca enviamos spam e não cobramos nenhum valor por oração.</p>
+      </div>
+
+      <!-- CRÉDITO DO DESENVOLVEDOR (POMBOL) -->
+      <div class="dev-credit">
+        <a href="https://www.pombol.com.br" target="_blank" rel="noopener noreferrer" class="dev-link" aria-label="Visitar o site da Pombol Aplicativos Inteligentes">
+          <span>Desenvolvido pela empresa <strong>Pombol Aplicativos Inteligentes</strong></span>
+          <div class="dev-logo-box">
+            <img src="img/fotologotipo.jpeg" alt="Pombol Aplicativos Inteligentes" class="dev-logo" />
+          </div>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IMPORTAÇÕES (voluntarios.js SEMPRE ANTES do app.js) -->
+  <script src="voluntarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
